@@ -926,15 +926,24 @@ Success response — `200 OK`:
     "totalOrders": 240,
     "pendingOrders": 12,
     "lowStockProducts": 5,
-    "totalSales": "12500.00"
+    "totalSales": "12500.00",
+    "ordersByStatus": {
+      "PENDING": 10,
+      "PROCESSING": 8,
+      "COMPLETED": 55,
+      "CANCELLED": 3
+    }
   }
 }
 ```
 
 The response must be calculated from persisted business data. `totalSales` includes completed orders only.
 
+`ordersByStatus` counts the orders created in the last 30 days, grouped by their current status. All four statuses are always returned, with `0` when there are none. The other values, including `pendingOrders`, are all-time totals.
+
 The dashboard has no date filter; date filtering belongs to Reports. The other dashboard sections use existing endpoints:
 
+- Sales chart: `GET /api/v1/reports/sales` with `groupBy=day` and a `startDate` and `endDate` covering the last 30 days.
 - Recent orders: `GET /api/v1/orders?page=1&limit=5`, newest first.
 - Low-stock products: `GET /api/v1/inventory?lowStock=true`.
 
