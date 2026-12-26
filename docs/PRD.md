@@ -95,6 +95,8 @@ Requirements:
 - Display low-stock product alerts.
 - Display relevant sales metrics.
 - Display the most recent orders.
+- Display a sales chart for the last 30 days (completed orders only).
+- Display a chart of orders by status for the last 30 days.
 
 ### 5.2 Customer Management
 

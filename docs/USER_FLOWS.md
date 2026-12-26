@@ -85,6 +85,8 @@ The backend must enforce all permissions. Hiding an interface element does not c
    - Sales summary.
    - Low-stock alerts.
    - Recent orders.
+   - Sales chart for the last 30 days.
+   - Orders by status chart for the last 30 days.
 
 **Alternative Flows:**
 
